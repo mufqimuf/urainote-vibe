@@ -69,3 +69,21 @@ Silakan baca langkah demi langkah di [SETUP_GUIDE.md](SETUP_GUIDE.md).
 ## 📄 Lisensi
 
 Proyek ini didistribusikan di bawah Lisensi MIT.
+
+## 🤝 Cara Berkontribusi (Contributing)
+
+Kami sangat terbuka dengan kontribusi dari komunitas! Jika Anda ingin menambahkan fitur, memperbaiki *bug*, atau sekadar merapikan kode, silakan ikuti langkah berikut:
+
+1. **Fork** repositori ini.
+2. Buat *branch* fitur Anda (`git checkout -b fitur-keren-kamu`).
+3. *Commit* perubahan Anda (`git commit -m 'Menambahkan fitur keren'`).
+4. *Push* ke *branch* tersebut (`git push origin fitur-keren-kamu`).
+5. Buka **Pull Request** dan mari berkolaborasi!
+
+## ☕ Dukung Proyek Ini (Support & Donate)
+
+UraiNote akan selalu menjadi proyek *open-source* dan gratis untuk digunakan. Namun, jika aplikasi ini membantu mengurai kekacauan pikiran Anda dan membuat hari Anda lebih produktif, pertimbangkan untuk mendukung pengembangannya!
+
+Bantu *developer* tetap melek dan tetap hidup dengan ⭐ **Berikan Bintang (Star)** pada repositori ini di GitHub! Dukungan moral kalian juga sangat berharga.
+
+Terima kasih banyak atas dukungan Anda! 🚀
