@@ -315,16 +315,21 @@ export default function App() {
   // Render SetupWizard as primary screen overlay if config hasn't completed or key is empty
   if (!appConfig || !appConfig.isConfigured || !appConfig.geminiApiKey) {
     return (
-      <div id="setup-screen" className="min-h-screen bg-[#050608] flex items-center justify-center p-4 relative overflow-y-auto">
-        {/* Background visual neon core glow grids */}
+      // Kontainer utama ini kita kunci ke layar (fixed) dan beri izin scroll penuh
+      <div id="setup-screen" className="fixed inset-0 bg-[#050608] overflow-y-auto z-50">
+
+        {/* Background visual neon core glow grids (Tetap biarkan) */}
         <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-emerald-500/[0.04] rounded-full blur-[130px] pointer-events-none" />
         <div className="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] bg-sky-500/[0.03] rounded-full blur-[110px] pointer-events-none" />
 
-        {/* Interactive wizard layout */}
-        <SetupWizard
-          onComplete={handleSetupComplete}
-          initialConfig={appConfig || undefined}
-        />
+        {/* Wrapper pembungkus baru: Ini yang menjamin aman di layar mungil (iPhone SE) maupun layar lebar (PC) */}
+        <div className="flex min-h-full items-start md:items-center justify-center p-4 py-8 relative">
+          <SetupWizard
+            onComplete={handleSetupComplete}
+            initialConfig={appConfig || undefined}
+          />
+        </div>
+
       </div>
     );
   }

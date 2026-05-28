@@ -136,7 +136,7 @@ export default function SetupWizard({ onComplete, initialConfig }: SetupWizardPr
               </p>
               <p>
                 Cara instalasi dan kode sumber lengkap tersedia di: <br />
-                <a href="hthttps://github.com/mufqimuf/urainote-vibe" target="_blank" rel="noopener noreferrer" className="text-[#00B4D8] hover:underline font-mono mt-1 inline-block">
+                <a href="https://github.com/mufqimuf/urainote-vibe" target="_blank" rel="noopener noreferrer" className="text-[#00B4D8] hover:underline font-mono mt-1 inline-block">
                   Github UraiNote
                 </a>
               </p>
@@ -323,12 +323,12 @@ export default function SetupWizard({ onComplete, initialConfig }: SetupWizardPr
         )}
 
         {/* Buttons footer */}
-        <div className="mt-8 flex justify-between items-center pt-5 border-t border-[#30363D]">
+        <div className="mt-8 flex flex-col-reverse sm:flex-row sm:justify-between items-center gap-3 sm:gap-0 pt-5 border-t border-[#30363D]">
           <button
             type="button"
             onClick={handlePrev}
             disabled={step === 1}
-            className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${step === 1
+            className={`w-full sm:w-auto flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${step === 1
               ? 'opacity-30 cursor-not-allowed text-[#8B949E]'
               : 'text-white hover:bg-[#21262D]'
               }`}
@@ -340,7 +340,7 @@ export default function SetupWizard({ onComplete, initialConfig }: SetupWizardPr
           <button
             type="button"
             onClick={handleNext}
-            className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0096B7] active:scale-95 text-[#0D1117] px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-[0_0_15px_rgba(0,180,216,0.3)] hover:shadow-[0_0_20px_rgba(0,180,216,0.45)]"
+            className="w-full sm:w-auto flex justify-center items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0096B7] active:scale-95 text-[#0D1117] px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-[0_0_15px_rgba(0,180,216,0.3)] hover:shadow-[0_0_20px_rgba(0,180,216,0.45)]"
           >
             {step === totalSteps ? 'Selesai & Masuk' : 'Lanjutkan'}
             <ArrowRight className="w-4 h-4" />
