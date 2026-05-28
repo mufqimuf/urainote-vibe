@@ -48,7 +48,7 @@ export default function ScheduleTable({
 
   const handleSaveEdit = (id: string) => {
     if (!editingCell) return;
-    
+
     if (editingCell.field === 'name') {
       onUpdateTask(id, { name: editValue });
     } else {
@@ -101,30 +101,32 @@ export default function ScheduleTable({
   return (
     <div className="bg-[#080A0F] border border-white/5 rounded-2xl p-6 space-y-6 shadow-xl animate-fadeIn">
       {/* Table Header Header controls */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/5 pb-4">
-        <div>
+      {/* Table Header Header controls */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/5 pb-4">
+        <div className="max-w-xl">
           <h3 className="text-md font-bold text-white uppercase tracking-wider font-sans flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] system-dot-pulse inline-block"></span>
             Susunan Jadwal Terurai
           </h3>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
             Klik dua kali pada <strong className="text-emerald-400 font-medium">Nama</strong> atau <strong className="text-emerald-400 font-medium">Durasi</strong> untuk mengubahnya. Perubahan durasi akan menyinkronkan jam selanjutnya secara otomatis.
           </p>
         </div>
 
-        <div className="flex gap-2 w-full sm:w-auto">
+        {/* Pembungkus tombol dibuat flex-wrap sebagai pengaman lapis kedua */}
+        <div className="flex gap-2 w-full md:w-auto flex-wrap sm:flex-nowrap justify-end">
           <button
             type="button"
             onClick={onReset}
-            className="flex-1 sm:flex-none py-2 px-4 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="flex-1 sm:flex-none py-2 px-4 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap"
           >
             🔄 Urai Ulang
           </button>
-          
+
           <button
             type="button"
             onClick={onSaveSchedule}
-            className="flex-1 sm:flex-none py-2 px-5 rounded-xl text-xs font-bold bg-[#10B981] hover:bg-emerald-600 text-slate-950 transition-colors shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+            className="flex-1 sm:flex-none py-2 px-5 rounded-xl text-xs font-bold bg-[#10B981] hover:bg-emerald-600 text-slate-950 transition-colors shadow-[0_0_15px_rgba(16,185,129,0.3)] whitespace-nowrap"
           >
             💾 Simpan Jadwal
           </button>
@@ -158,7 +160,7 @@ export default function ScheduleTable({
                 const isEditingDuration = editingCell?.id === task.id && editingCell?.field === 'duration';
 
                 return (
-                  <tr 
+                  <tr
                     key={task.id}
                     className={cn(
                       "hover:bg-white/[0.02] transition-colors group",
@@ -183,7 +185,7 @@ export default function ScheduleTable({
                             className="bg-[#0A0B10] border border-[#10B981] rounded px-2 py-1 text-xs text-white focus:outline-none w-full font-sans"
                             autoFocus
                           />
-                          <button 
+                          <button
                             onClick={() => handleSaveEdit(task.id)}
                             className="p-1 rounded bg-[#10B981]/20 hover:bg-[#10B981]/30 text-[#10B981]"
                           >
@@ -191,7 +193,7 @@ export default function ScheduleTable({
                           </button>
                         </div>
                       ) : (
-                        <div 
+                        <div
                           className="text-xs font-medium text-slate-200 cursor-pointer hover:border-b hover:border-dashed hover:border-emerald-400 inline-block max-w-sm truncate"
                           onDoubleClick={() => startEditing(task, 'name')}
                           title="Klik dua kali untuk mengedit"
@@ -199,7 +201,7 @@ export default function ScheduleTable({
                           {task.name}
                         </div>
                       )}
-                      
+
                       {/* Optional Notes */}
                       {task.notes && (
                         <p className="text-[10px] text-slate-500 italic mt-0.5 line-clamp-1 group-hover:line-clamp-none transition-all">
@@ -226,7 +228,7 @@ export default function ScheduleTable({
                           <span className="text-[10px] text-slate-500">m</span>
                         </div>
                       ) : (
-                        <div 
+                        <div
                           className="text-xs font-mono text-slate-300 font-medium cursor-pointer hover:border-b hover:border-dashed hover:border-emerald-400 inline-flex items-center gap-1"
                           onDoubleClick={() => startEditing(task, 'duration')}
                           title="Klik dua kali untuk mengedit"
@@ -251,7 +253,7 @@ export default function ScheduleTable({
                     <td className="py-4 px-4">
                       <select
                         value={task.category}
-                        onChange={(e) => onUpdateTask(task.id, { 
+                        onChange={(e) => onUpdateTask(task.id, {
                           category: e.target.value as CategoryType,
                           is_rest: e.target.value === 'istirahat'
                         })}
@@ -280,7 +282,7 @@ export default function ScheduleTable({
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
                         </button>
-                        
+
                         <button
                           type="button"
                           onClick={() => onReorder(index, 'down')}
@@ -313,7 +315,7 @@ export default function ScheduleTable({
       {showAddForm ? (
         <form onSubmit={handleAddNewTask} className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-3">
           <h4 className="text-xs font-bold text-[#10B981] font-mono uppercase tracking-widest">Tambah Tugas Manual</h4>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <input
               type="text"

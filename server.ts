@@ -24,13 +24,11 @@ app.use(express.json());
 let aiClient: GoogleGenAI | null = null;
 
 function getGeminiClient(customKey?: string): GoogleGenAI {
-  // Pastikan DEMO_KEY kamu sudah benar di sini
-  const DEMO_KEY = "AIzaSyAA6fcz0x9ba8pCkCBxDOLHkx2ZrdX6xpY";
-
-  // LOGIKA BARU: Kalau dari depan ngirim 'USE_DEMO_KEY' atau kosong, pakai DEMO_KEY
   let apiKey = customKey;
+
+  // Jika frontend mengirim 'USE_DEMO_KEY' atau kosong, ambil kunci aman dari env server
   if (!apiKey || apiKey === 'USE_DEMO_KEY' || apiKey.trim() === '') {
-    apiKey = process.env.GEMINI_API_KEY || DEMO_KEY;
+    apiKey = process.env.GEMINI_API_KEY;
   }
 
   if (!apiKey || apiKey.trim() === '') {

@@ -24,7 +24,7 @@ export default function Sidebar({ currentTab, onTabChange, todayProgressPercenta
   return (
     <aside
       id="app-sidebar"
-      className="w-68 bg-[#161B22] border-r border-[#2A3A4A] flex flex-col justify-between h-screen text-[#E6EDF3] p-4 transition-all"
+      className="fixed inset-y-0 left-0 z-40 w-64 transform -translate-x-full md:translate-x-0 md:static md:h-screen bg-[#161B22] border-r border-[#2A3A4A] transition-transform duration-300 ease-in-out"
     >
       {/* Brand Header */}
       <div>
@@ -55,8 +55,8 @@ export default function Sidebar({ currentTab, onTabChange, todayProgressPercenta
                 id={`nav-${item.id}`}
                 onClick={() => onTabChange(item.id)}
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 group text-sm font-medium ${isActive
-                    ? 'bg-[#1C2430] border border-[#00B4D8]/30 text-white shadow-[0_0_15px_rgba(0,180,216,0.06)]'
-                    : 'text-[#8B949E] hover:text-[#E6EDF3] hover:bg-[#21262D] border border-transparent'
+                  ? 'bg-[#1C2430] border border-[#00B4D8]/30 text-white shadow-[0_0_15px_rgba(0,180,216,0.06)]'
+                  : 'text-[#8B949E] hover:text-[#E6EDF3] hover:bg-[#21262D] border border-transparent'
                   }`}
               >
                 <div className="flex items-center gap-3">
