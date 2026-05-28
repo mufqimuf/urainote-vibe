@@ -25,6 +25,7 @@ export default function App() {
   const [appConfig, setAppConfig] = useState<SetupConfig | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [currentTab, setCurrentTab] = useState<string>('brain-dump');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Load custom hooks
   const {
@@ -448,10 +449,21 @@ export default function App() {
       )}
 
       {/* Main Sidebar Panel */}
+      {/* LAPISAN OVERLAY HITAM: Hanya aktif di HP saat sidebar terbuka. Jika diklik, sidebar otomatis nutup */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 md:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
+      {/* Main Sidebar Panel - Sekarang sudah terkoneksi penuh */}
       <Sidebar
         currentTab={currentTab}
         onTabChange={handleTabChange}
         todayProgressPercentage={stats.progressToday}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
 
       {/* Main Workspace Frame */}
@@ -460,12 +472,12 @@ export default function App() {
         {/* Glow Layer behind contents */}
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-500/[0.02] rounded-full blur-[140px] pointer-events-none" />
 
-        {/* Dynamic Top Bar */}
+        {/* Dynamic Top Bar - Terkoneksi dengan tombol hamburger */}
         <TopBar
           currentApiKeyConfigured={!!appConfig?.geminiApiKey}
           activeSessionTitle={activeSession?.title}
+          onMenuClick={() => setIsSidebarOpen(true)}
         />
-
         {/* Tab Scroll Content Deck */}
         <div className="flex-1 overflow-y-auto p-8 space-y-6">
 
