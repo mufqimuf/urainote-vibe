@@ -129,10 +129,16 @@ export default function SetupWizard({ onComplete, initialConfig }: SetupWizardPr
 
             <div className="bg-[#1C2430]/60 rounded-xl p-4 border border-[#2A3A4A] text-xs leading-relaxed text-[#8B949E] space-y-2">
               <p className="font-semibold text-[#E6EDF3] flex items-center gap-1.5">
-                <span className="text-[#00B4D8]">🏠 Mode Self-Host Lokal</span>
+                <span className="text-[#00B4D8]">⚠️ Versi Demo (Live Preview)</span>
               </p>
               <p>
-                Aplikasi ini berjalan mandiri di komputer Anda. Anda hanya perlu menyinkronkan Supabase DB (gratis) dan Gemini API (gratis) agar semua data dan fungsionalitas cerdas beroperasi secara privat.
+                Aplikasi yang sedang Anda akses ini adalah versi demo. Untuk privasi data maksimal dan penggunaan jangka panjang, Anda bisa menjalankannya di hosting lokal (komputer) Anda sendiri.
+              </p>
+              <p>
+                Cara instalasi dan kode sumber lengkap tersedia di: <br />
+                <a href="hthttps://github.com/mufqimuf/urainote-vibe" target="_blank" rel="noopener noreferrer" className="text-[#00B4D8] hover:underline font-mono mt-1 inline-block">
+                  Github UraiNote
+                </a>
               </p>
             </div>
           </div>
@@ -245,6 +251,19 @@ export default function SetupWizard({ onComplete, initialConfig }: SetupWizardPr
                   placeholder="Paste key Anda di sini... (12 karakter)"
                   className="w-full bg-[#1C2430] border border-[#30363D] rounded-xl px-4 py-3 text-sm focus:border-[#00B4D8]/80 focus:outline-none transition-colors text-white"
                 />
+
+                {/* --- TOMBOL DEMO KEY --- */}
+                <div className="flex justify-end mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setGeminiApiKey('USE_DEMO_KEY')}
+                    className="text-[10px] text-[#00B4D8] hover:underline font-mono cursor-pointer flex items-center gap-1 transition-all active:scale-95"
+                  >
+                    ⚡ Gunakan Akses Demo (Khusus Review)
+                  </button>
+                </div>
+                {/* ----------------------- */}
+
               </div>
 
               <div>

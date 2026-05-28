@@ -12,9 +12,9 @@ import dotenv from 'dotenv';
 
 // Load environment variables
 dotenv.config();
-
+// Ubah baris 18 di server.ts menjadi:
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
@@ -24,19 +24,20 @@ app.use(express.json());
 let aiClient: GoogleGenAI | null = null;
 
 function getGeminiClient(customKey?: string): GoogleGenAI {
-  const apiKey = customKey || process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey.trim() === '') {
-    throw new Error('GEMINI_API_KEY is not configured or temporary. Please set it in Settings or your Secrets configuration.');
+  // Pastikan DEMO_KEY kamu sudah benar di sini
+  const DEMO_KEY = "AIzaSyAA6fcz0x9ba8pCkCBxDOLHkx2ZrdX6xpY";
+
+  // LOGIKA BARU: Kalau dari depan ngirim 'USE_DEMO_KEY' atau kosong, pakai DEMO_KEY
+  let apiKey = customKey;
+  if (!apiKey || apiKey === 'USE_DEMO_KEY' || apiKey.trim() === '') {
+    apiKey = process.env.GEMINI_API_KEY || DEMO_KEY;
   }
 
-  return new GoogleGenAI({
-    apiKey: apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
+  if (!apiKey || apiKey.trim() === '') {
+    throw new Error('API Key tidak ditemukan.');
+  }
+
+  return new GoogleGenAI({ apiKey: apiKey });
 }
 
 // REST api route for Urai AI Breakdown
@@ -137,8 +138,8 @@ async function setupServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[UraiNote Backend] Server running on http://localhost:${PORT}`);
+  app.listen(Number(PORT), '0.0.0.0', () => {
+    console.log(`[UraiNote Backend] Server running on port ${PORT}`);
   });
 }
 

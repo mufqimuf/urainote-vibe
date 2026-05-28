@@ -215,7 +215,7 @@ export default function App() {
    */
   const handleExportTxtFile = () => {
     if (tasks.length === 0) return;
-    
+
     const header = `=== LINIMASA JADWAL URAINOTE ===\nTanggal: ${activeSession?.session_date || new Date().toISOString().split('T')[0]}\n\n`;
     const body = tasks.map((t, idx) => {
       const isRestBadge = t.is_rest ? '[JEDA ISTIRAHAT]' : `[${t.category.toUpperCase()}]`;
@@ -285,9 +285,9 @@ export default function App() {
 
   // Filter history list based on search term & filter flags
   const filteredHistory = sessionsHistory.filter(session => {
-    const matchesSearch = session.title.toLowerCase().includes(historySearch.toLowerCase()) || 
-                          session.brain_dump_text.toLowerCase().includes(historySearch.toLowerCase()) ||
-                          (session.tasks && session.tasks.some(t => t.name.toLowerCase().includes(historySearch.toLowerCase())));
+    const matchesSearch = session.title.toLowerCase().includes(historySearch.toLowerCase()) ||
+      session.brain_dump_text.toLowerCase().includes(historySearch.toLowerCase()) ||
+      (session.tasks && session.tasks.some(t => t.name.toLowerCase().includes(historySearch.toLowerCase())));
 
     if (!matchesSearch) return false;
 
@@ -314,15 +314,15 @@ export default function App() {
   // Render SetupWizard as primary screen overlay if config hasn't completed or key is empty
   if (!appConfig || !appConfig.isConfigured || !appConfig.geminiApiKey) {
     return (
-      <div id="setup-screen" className="min-h-screen bg-[#050608] flex items-center justify-center p-4 relative overflow-hidden select-none">
+      <div id="setup-screen" className="min-h-screen bg-[#050608] flex items-center justify-center p-4 relative overflow-y-auto">
         {/* Background visual neon core glow grids */}
         <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-emerald-500/[0.04] rounded-full blur-[130px] pointer-events-none" />
         <div className="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] bg-sky-500/[0.03] rounded-full blur-[110px] pointer-events-none" />
-        
+
         {/* Interactive wizard layout */}
-        <SetupWizard 
-          onComplete={handleSetupComplete} 
-          initialConfig={appConfig || undefined} 
+        <SetupWizard
+          onComplete={handleSetupComplete}
+          initialConfig={appConfig || undefined}
         />
       </div>
     );
@@ -331,10 +331,10 @@ export default function App() {
   // Render Login overlay card
   if (!isLoggedIn) {
     return (
-      <div id="login-screen" className="min-h-screen bg-[#050608] text-slate-300 font-sans flex flex-col justify-center items-center p-6 relative overflow-hidden select-none">
+      <div id="login-screen" className="min-h-screen bg-[#050608] text-slate-300 font-sans flex flex-col justify-center items-center p-6 relative overflow-y-auto">
         {/* Neon glowing elements */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/[0.02] rounded-full blur-[150px] pointer-events-none" />
-        
+
         <div className="max-w-md w-full bg-[#080A0F] border border-white/5 rounded-2xl p-8 relative shadow-2xl text-center space-y-6">
           <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#10B981] to-emerald-600 flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(16,185,129,0.3)]">
             <span className="text-3xl">🧠</span>
@@ -356,7 +356,7 @@ export default function App() {
             >
               🚀 Masuk ke Meja Kerja
             </button>
-            
+
             <button
               onClick={() => {
                 // Delete configure variables to reboot Setup Wizard manual
@@ -377,7 +377,7 @@ export default function App() {
   // Render Primary Workspace (Authenticated Dashboard & Desk views)
   return (
     <div className="w-full h-screen bg-[#050608] text-slate-300 font-sans flex overflow-hidden select-none relative">
-      
+
       {/* Toast Notification block */}
       {toastMessage && (
         <div className="fixed top-5 right-5 z-50 p-4 rounded-xl shadow-lg border text-xs max-w-sm flex gap-2 items-center animate-fadeIn bg-[#080A0F] border-white/10">
@@ -395,7 +395,7 @@ export default function App() {
             <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto border border-amber-500/20">
               <AlertCircle className="w-6 h-6 animate-pulse" />
             </div>
-            
+
             <div className="space-y-2">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider font-sans">Tugas Kamu Belum Selesai Semua</h3>
               <p className="text-xs text-slate-400 leading-relaxed font-sans">
@@ -448,27 +448,27 @@ export default function App() {
       )}
 
       {/* Main Sidebar Panel */}
-      <Sidebar 
-        currentTab={currentTab} 
-        onTabChange={handleTabChange} 
+      <Sidebar
+        currentTab={currentTab}
+        onTabChange={handleTabChange}
         todayProgressPercentage={stats.progressToday}
       />
 
       {/* Main Workspace Frame */}
       <div className="flex-1 flex flex-col overflow-hidden bg-[#0A0B10] relative">
-        
+
         {/* Glow Layer behind contents */}
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-500/[0.02] rounded-full blur-[140px] pointer-events-none" />
 
         {/* Dynamic Top Bar */}
-        <TopBar 
-          currentApiKeyConfigured={!!appConfig?.geminiApiKey} 
+        <TopBar
+          currentApiKeyConfigured={!!appConfig?.geminiApiKey}
           activeSessionTitle={activeSession?.title}
         />
 
         {/* Tab Scroll Content Deck */}
         <div className="flex-1 overflow-y-auto p-8 space-y-6">
-          
+
           {/* TAP A: BRAIN DUMP TAB */}
           {currentTab === 'brain-dump' && (
             <div className="space-y-6 animate-fadeIn">
@@ -529,9 +529,9 @@ export default function App() {
           {currentTab === 'dashboard' && (
             <div className="space-y-6 animate-fadeIn">
               {/* Telemetry Indicator Row */}
-              <DailyStats 
-                totalCount={stats.totalToday} 
-                completedCount={stats.completedToday} 
+              <DailyStats
+                totalCount={stats.totalToday}
+                completedCount={stats.completedToday}
                 remainingCount={stats.remainingToday}
                 streak={stats.currentStreak}
                 progressPercent={stats.progressToday}
@@ -601,8 +601,8 @@ export default function App() {
                         onClick={() => setHistoryFilter(filterOpt.id)}
                         className={cn(
                           "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
-                          historyFilter === filterOpt.id 
-                            ? "bg-[#10B981]/10 border border-[#10B981]/20 text-[#10B981]" 
+                          historyFilter === filterOpt.id
+                            ? "bg-[#10B981]/10 border border-[#10B981]/20 text-[#10B981]"
                             : "text-slate-400 hover:text-white"
                         )}
                       >
@@ -627,12 +627,12 @@ export default function App() {
                     const sRate = totalT > 0 ? Math.round((compT / totalT) * 100) : 0;
 
                     return (
-                      <div 
-                        key={session.id} 
+                      <div
+                        key={session.id}
                         className="bg-[#080A0F] border border-white/5 rounded-2xl overflow-hidden transition-all duration-200"
                       >
                         {/* Session Summary Card Bar */}
-                        <div 
+                        <div
                           className="p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 cursor-pointer hover:bg-white/[0.01] select-none"
                           onClick={() => setExpandedSessionId(isExpanded ? null : session.id)}
                         >
@@ -695,7 +695,7 @@ export default function App() {
                               <span className="font-bold text-slate-400 font-mono block uppercase text-[10px] tracking-wider">Uraian Rinci Tugas:</span>
                               <div className="space-y-1.5">
                                 {session.tasks && session.tasks.map((task, idx) => (
-                                  <div 
+                                  <div
                                     key={task.id}
                                     className="p-3 bg-black/30 border border-white/[0.02] rounded-lg flex justify-between items-center text-xs"
                                   >
@@ -736,62 +736,62 @@ export default function App() {
                 <div>
                   <h3 className="text-md font-bold text-white uppercase tracking-wider font-sans">Panel Pengaturan & Kunci AI</h3>
                   <p className="text-xs text-slate-400 mt-1">Konfigurasikan preferensi kunci Google Gemini, sinkronisasi Supabase, dan data database lokal harian Anda.</p>
-                     <form onSubmit={handleUpdateKeys} className="space-y-4">
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <label className="block text-xs font-semibold text-slate-400 uppercase font-mono">GOOOGLE GEMINI API KEY</label>
-                      <input
-                        type="password"
-                        value={tempApiKey}
-                        onChange={(e) => setTempApiKey(e.target.value)}
-                        placeholder="AIzaSy..."
-                        className="w-full bg-[#050608] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:border-[#10B981] focus:outline-none font-mono"
-                      />
-                      <p className="text-[10px] text-slate-500 leading-relaxed font-sans mt-1">
-                        Kunci api dienkripsi dan disimpan secara privat di dalam memori peramban lokal komputer atau PC Anda. Server proxy backend menggunakannya hanya untuk memvalidasi prompt asisten.
-                      </p>
+                  <form onSubmit={handleUpdateKeys} className="space-y-4">
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <label className="block text-xs font-semibold text-slate-400 uppercase font-mono">GOOOGLE GEMINI API KEY</label>
+                        <input
+                          type="password"
+                          value={tempApiKey}
+                          onChange={(e) => setTempApiKey(e.target.value)}
+                          placeholder="AIzaSy..."
+                          className="w-full bg-[#050608] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:border-[#10B981] focus:outline-none font-mono"
+                        />
+                        <p className="text-[10px] text-slate-500 leading-relaxed font-sans mt-1">
+                          Kunci api dienkripsi dan disimpan secara privat di dalam memori peramban lokal komputer atau PC Anda. Server proxy backend menggunakannya hanya untuk memvalidasi prompt asisten.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2 font-sans text-xs">
+                        <label className="block text-xs font-semibold text-slate-400 uppercase font-mono">TIPE / MODEL AI GEMINI</label>
+                        <select
+                          value={tempModel}
+                          onChange={(e) => setTempModel(e.target.value)}
+                          className="w-full bg-[#050608] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:border-[#10B981] focus:outline-none cursor-pointer"
+                        >
+                          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Rekomendasi - Cepat & Hemat / Gratis)</option>
+                          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Sangat Cerdas & Detil / Berbayar)</option>
+                          <option value="gemini-1.5-flash">Gemini 1.5 Flash (Sederhana & Cepat)</option>
+                        </select>
+                        <p className="text-[10px] text-slate-500 leading-relaxed mt-1">
+                          *Gunakan 2.5-Flash untuk respons super kilat, atau 2.5-Pro jika membutuhkan asisten dengan daya penalaran ekstra detail.
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="space-y-2 font-sans text-xs">
-                      <label className="block text-xs font-semibold text-slate-400 uppercase font-mono">TIPE / MODEL AI GEMINI</label>
-                      <select
-                        value={tempModel}
-                        onChange={(e) => setTempModel(e.target.value)}
-                        className="w-full bg-[#050608] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:border-[#10B981] focus:outline-none cursor-pointer"
-                      >
-                        <option value="gemini-2.5-flash">Gemini 2.5 Flash (Rekomendasi - Cepat & Hemat / Gratis)</option>
-                        <option value="gemini-2.5-pro">Gemini 2.5 Pro (Sangat Cerdas & Detil / Berbayar)</option>
-                        <option value="gemini-1.5-flash">Gemini 1.5 Flash (Sederhana & Cepat)</option>
-                      </select>
-                      <p className="text-[10px] text-slate-500 leading-relaxed mt-1">
-                        *Gunakan 2.5-Flash untuk respons super kilat, atau 2.5-Pro jika membutuhkan asisten dengan daya penalaran ekstra detail.
-                      </p>
-                    </div>
-                  </div>
+                    <button
+                      type="submit"
+                      className="w-full py-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-slate-950 text-xs font-bold transition-all shadow-md select-none cursor-pointer"
+                    >
+                      Simpan Perubahan Kredensial Keys
+                    </button>
+                  </form>
 
-                  <button
-                    type="submit"
-                    className="w-full py-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-slate-950 text-xs font-bold transition-all shadow-md select-none cursor-pointer"
-                  >
-                    Simpan Perubahan Kredensial Keys
-                  </button>
-                </form>
+                  <div className="pt-4 border-t border-white/5 space-y-4">
+                    <span className="block text-xs font-semibold text-slate-400 uppercase font-mono">Status Sistem & Sandbox</span>
 
-                <div className="pt-4 border-t border-white/5 space-y-4">
-                  <span className="block text-xs font-semibold text-slate-400 uppercase font-mono">Status Sistem & Sandbox</span>
-                  
-                  <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                    <div className="bg-[#050608] border border-white/[0.03] p-3 rounded-xl flex justify-between items-center">
-                      <span className="text-slate-500">Kredensial database:</span>
-                      <span className="text-emerald-400 font-bold">LOCAL_STORAGE</span>
-                    </div>
+                    <div className="grid grid-cols-2 gap-3 text-xs font-mono">
+                      <div className="bg-[#050608] border border-white/[0.03] p-3 rounded-xl flex justify-between items-center">
+                        <span className="text-slate-500">Kredensial database:</span>
+                        <span className="text-emerald-400 font-bold">LOCAL_STORAGE</span>
+                      </div>
 
-                    <div className="bg-[#050608] border border-white/[0.03] p-3 rounded-xl flex justify-between items-center">
-                      <span className="text-slate-500">Model terpilih:</span>
-                      <span className="text-[#10B981] font-bold">{appConfig?.geminiModel || 'gemini-2.5-flash'}</span>
+                      <div className="bg-[#050608] border border-white/[0.03] p-3 rounded-xl flex justify-between items-center">
+                        <span className="text-slate-500">Model terpilih:</span>
+                        <span className="text-[#10B981] font-bold">{appConfig?.geminiModel || 'gemini-2.5-flash'}</span>
+                      </div>
                     </div>
-                  </div>
-                </div>              </div>
+                  </div>              </div>
 
                 <div className="pt-6 border-t border-white/5 bg-rose-500/[0.01] rounded-b-2xl">
                   <div className="flex gap-3 text-xs leading-relaxed text-[#F85149] p-4 bg-red-500/5 rounded-xl border border-red-500/10">
@@ -801,7 +801,7 @@ export default function App() {
                       <p className="text-[11px] text-slate-400 font-sans">
                         Fungsi di bawah ini akan secara permanen dan mutlak melenyapkan data credentials, draf draf lokal, dan history koleksi jadwal. Tindakan ini tidak dapat dibatalkan.
                       </p>
-                      
+
                       <button
                         type="button"
                         onClick={handleResetAllData}

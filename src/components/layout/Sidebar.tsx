@@ -22,13 +22,13 @@ export default function Sidebar({ currentTab, onTabChange, todayProgressPercenta
   ];
 
   return (
-    <aside 
+    <aside
       id="app-sidebar"
       className="w-68 bg-[#161B22] border-r border-[#2A3A4A] flex flex-col justify-between h-screen text-[#E6EDF3] p-4 transition-all"
     >
       {/* Brand Header */}
       <div>
-        <div 
+        <div
           id="sidebar-logo"
           className="flex items-center gap-3 px-2 py-4 border-b border-[#2A3A4A]/50 mb-6 cursor-pointer"
           onClick={() => onTabChange('dashboard')}
@@ -54,24 +54,21 @@ export default function Sidebar({ currentTab, onTabChange, todayProgressPercenta
                 key={item.id}
                 id={`nav-${item.id}`}
                 onClick={() => onTabChange(item.id)}
-                className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 group text-sm font-medium ${
-                  isActive
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 group text-sm font-medium ${isActive
                     ? 'bg-[#1C2430] border border-[#00B4D8]/30 text-white shadow-[0_0_15px_rgba(0,180,216,0.06)]'
                     : 'text-[#8B949E] hover:text-[#E6EDF3] hover:bg-[#21262D] border border-transparent'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-3">
-                  <IconComponent 
-                    className={`w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 ${
-                      isActive ? 'text-[#00B4D8]' : 'text-[#8B949E] group-hover:text-[#E6EDF3]'
-                    }`} 
+                  <IconComponent
+                    className={`w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 ${isActive ? 'text-[#00B4D8]' : 'text-[#8B949E] group-hover:text-[#E6EDF3]'
+                      }`}
                   />
                   <span>{item.label}</span>
                 </div>
                 {item.badge && (
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    isActive ? 'bg-[#00B4D8]/20 text-[#00B4D8]' : 'bg-[#21262D] text-[#8B949E]'
-                  }`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-[#00B4D8]/20 text-[#00B4D8]' : 'bg-[#21262D] text-[#8B949E]'
+                    }`}>
                     {item.badge}
                   </span>
                 )}
@@ -88,11 +85,11 @@ export default function Sidebar({ currentTab, onTabChange, todayProgressPercenta
             U
           </div>
           <div className="flex-1 min-w-0">
-            <h4 className="text-sm font-semibold text-white truncate">User Akun Lokal</h4>
-            <p className="text-xs text-[#8B949E] truncate">mufqih31@gmail.com</p>
+            <h4 className="text-sm font-semibold text-white truncate">UraiNote Sandbox Alpha</h4>
+            <p className="text-xs text-[#8B949E] truncate">guest@urainote.local</p>
           </div>
         </div>
-        
+
         <button
           id="btn-logout"
           onClick={() => onTabChange('login')}
